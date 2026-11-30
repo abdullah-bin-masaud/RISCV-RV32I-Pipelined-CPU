@@ -1,0 +1,26 @@
+name: cpu-tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator clang lld llvm
+          pip install yowasp-yosys
+      - name: Build software (riscv-tests + C programs)
+        run: make sw
+      - name: Simulate (40 riscv-tests + 6 C programs)
+        run: make test
+      - name: Lint
+        run: make lint
+      - name: Synthesis (Xilinx 7-series resource report)
+        run: make synth YOSYS=yowasp-yosys
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            docs/test_report.md
+            build/synth_core_xc7.txt

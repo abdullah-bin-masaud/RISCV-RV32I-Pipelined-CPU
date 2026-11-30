@@ -1,0 +1,123 @@
+
+6. Printing statistics.
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      389 wires
+     1258 wire bits
+        4 public wires
+      100 public wire bits
+        4 ports
+      100 port bits
+      495 cells
+       22   CARRY4
+        1   INV
+       85   LUT2
+       88   LUT3
+       59   LUT4
+      171   LUT5
+       69   LUT6
+
+=== core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      905 wires
+     2231 wire bits
+       73 public wires
+      839 public wire bits
+       13 ports
+      233 port bits
+     1194 cells
+        1   BUFG
+       54   CARRY4
+      470   FDRE
+        3   FDSE
+       66   IBUF
+        4   INV
+       87   LUT2
+       53   LUT3
+       95   LUT4
+      131   LUT5
+       63   LUT6
+      167   OBUF
+        3 submodules
+        1   alu
+        1   decoder
+        1   regfile
+
+=== decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      175 wire bits
+       21 public wires
+      114 public wire bits
+       19 ports
+      100 port bits
+       74 cells
+       14   LUT2
+       12   LUT3
+       17   LUT4
+       15   LUT5
+       16   LUT6
+
+=== regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      107 wires
+      445 wire bits
+        8 public wires
+      113 public wire bits
+        8 ports
+      113 port bits
+       86 cells
+        1   LUT3
+       34   LUT4
+       35   LUT5
+        4   LUT6
+       12   RAM32M
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1849 core
+      495 alu
+       74 decoder
+       86 regfile
+
+        +----------Count including submodules.
+        | 
+     1437 wires
+     4109 wire bits
+      106 public wires
+     1166 public wire bits
+       44 ports
+      546 port bits
+        - memories
+        - memory bits
+        - processes
+     1849 cells
+        1   BUFG
+       76   CARRY4
+      470   FDRE
+        3   FDSE
+       66   IBUF
+        5   INV
+      186   LUT2
+      154   LUT3
+      205   LUT4
+      352   LUT5
+      152   LUT6
+      167   OBUF
+       12   RAM32M
+        3 submodules
+        1   alu
+        1   decoder
+        1   regfile
+
